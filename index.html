@@ -29,7 +29,7 @@
   --gold:#d9b66d; --gold-soft:#c19a4e; --line:rgba(236,230,214,.18); --ink:#0b0f24;
   --glow:rgba(217,182,109,.16); color-scheme:dark;
 }
-html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 4rem);scroll-behavior:smooth}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 4rem)}
 *,*::before,*::after{box-sizing:border-box}
 body{
   margin:0;background:var(--bg);color:var(--text);
@@ -126,13 +126,21 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .visits .pill{display:inline-flex;flex-direction:column;gap:.1rem;padding:.8rem 1.6rem;border:1px solid var(--line);border-radius:1rem;background:var(--surface)}
 .visits .n{direction:ltr;font-family:"Cairo",sans-serif;font-variant-numeric:tabular-nums;font-size:1.8rem;font-weight:600;color:var(--gold);line-height:1.5}
 .visits .l{color:var(--muted);font-size:.95rem}
+.page{display:none}
+.page.active{display:block;animation:pgin .25s ease}
+@keyframes pgin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.page.active{animation:none}}
+.page>section:first-child{border-top:0}
+section.page{padding-top:2.6rem}
+.nav a.on{border-color:var(--gold);color:var(--gold);font-weight:600}
 </style>
 </head>
 <body>
 <main class="wrap">
 
 <div class="bar"><select id="lang" aria-label="Language"><option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option><option value="de">Deutsch</option><option value="zh">中文</option><option value="hi">हिन्दी</option><option value="ru">Русский</option><option value="ja">日本語</option><option value="it">Italiano</option><option value="sv">Svenska</option><option value="tr">Türkçe</option><option value="pt">Português</option><option value="fa">فارسی</option><option value="ur">اردو</option></select></div>
-<nav class="nav" aria-label="Sections"><a href="#short" data-i="nv1">الملخص</a><a href="#calc" data-i="nv2">محول الزمن</a><a href="#long" data-i="nv3">النظرية</a><a href="#effects" data-i="nv4">النتائج</a><a href="#links" data-i="nv5">روابط الباحث</a><a href="#author" data-i="nv6">الباحث</a></nav>
+<nav class="nav" aria-label="Sections"><a href="#home" id="nvh">الرئيسية</a><a href="#short" data-i="nv1">الملخص</a><a href="#calc" data-i="nv2">محول الزمن</a><a href="#long" data-i="nv3">النظرية</a><a href="#effects" data-i="nv4">النتائج</a><a href="#links" data-i="nv5">روابط الباحث</a><a href="#author" data-i="nv6">الباحث</a></nav>
+<div class="page" id="home">
 <header class="hero">
   <div class="clockrow">
   <div class="datebox"><span class="wd" id="dwd"></span><span class="dm" id="ddm"></span><span class="trav" id="dtr"></span></div>
@@ -155,8 +163,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   <p class="date" id="d0">10 ماي 2010</p>
   <p class="by"><span data-i="by">للباحث</span> <b id="nm">محمد بوحميدة</b></p>
 </header>
+</div>
 
-<section id="short">
+<section class="page" id="short">
   <h2 data-i="sh">النسخة المختصرة</h2>
   <p data-i="sp">بناءً على نظرية استدارة الزمان 10 ماي 2010 للباحث محمد بوحميدة، بدأ الكون منذ 10 ماي 2010 يعود إلى الماضي بمعدل 1000 سنة عن كل يوم ميلادي. فنحن اليوم لسنا في المستقبل، بل في نقطة عميقة داخل الماضي.</p>
   <div class="formula">
@@ -165,7 +174,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   </div>
 </section>
 
-<section id="calc">
+<div class="page" id="calc">
+<section id="calc1">
   <h2 data-i="hc">احسب موقعك في الماضي</h2>
   <div class="calc">
     <label for="d" data-i="ld">اختر التاريخ</label>
@@ -190,8 +200,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     </div>
   </div>
 </section>
+</div>
 
-<section id="long">
+<section class="page" id="long">
   <h2 data-i="lh">النسخة المطوّلة</h2>
   <p data-i="l1">إن الزمن كما نعرفه لم يعد يسير في اتجاه واحد.</p>
   <p data-i="l2">بناءً على نظرية استدارة الزمان 10 ماي 2010 للباحث محمد بوحميدة، فإن الكون قد دخل منذ يوم 10 ماي 2010 في مرحلة جديدة، مرحلة الاستدارة والعودة إلى الماضي، بعد أن كان يسير إلى الأمام.</p>
@@ -209,7 +220,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   <p data-i="l5">إنه ليس مجرد حاسبة للأيام والسنين، بل دعوة للتأمل في حقيقة الزمن، واتجاهه، ومكاننا فيه.</p>
 </section>
 
-<section id="effects">
+<section class="page" id="effects">
   <h2 data-i="eh">من نتائج استدارة الزمان مناخيًا وصحيًا</h2>
   <p data-i="x1">يشبه الباحث الكون بالقطار العملاق الذي أنهى رحلة ذهابه يوم 10 ماي 2010 وشرع فورًا في رحلة عودة ورجوع (سفر إلى محطات الماضي)، لكن سرعة رحلة العودة تفوق رحلة الذهاب بـ 360 ألف مرة.</p>
   <blockquote data-i="xq">إن كان الصعود إلى قمة جبل يستغرق أيامًا، فالسقوط لا يحتاج إلا إلى بعض الثواني من الزمن.</blockquote>
@@ -217,7 +228,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   <p data-i="x3">ويضيف أيضًا: في المستقبل القريب سيحفّز هذا السفر إلى الماضي جهاز مناعة جسم الإنسان ويقوّيه وينشّطه ليتغلب على أمراض مستعصية كالسرطان، كما ستؤدي هذه الرحلة إلى تحسن حالة ذوي الاحتياجات الخاصة.</p>
 </section>
 
-<section id="links">
+<section class="page" id="links">
   <h2 data-i="kh">بعض الروابط الخاصة بالباحث</h2>
   <ul class="links">
     <li><a href="https://bhmd92.github.io/Time-Algeria-Mohamed-BOUHAMIDA/" target="_blank" rel="noopener noreferrer"><span class="t" data-n="1">Time Algeria — الصفحة الأولى</span><span class="u">https://bhmd92.github.io/Time-Algeria-Mohamed-BOUHAMIDA/</span></a></li>
@@ -233,7 +244,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   </ul>
 </section>
 
-<section id="author">
+<section class="page" id="author">
   <div class="author">
     <p data-i="a0">واضع النظرية</p>
     <h2 data-i="a1">الباحث محمد بوحميدة</h2>
@@ -242,10 +253,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     <p data-i="a3">من مواليد عام 1969</p>
     <p data-i="a4">عين الصفراء، ولاية النعامة، الجزائر</p>
   </div>
+<div class="visits" id="vis" hidden><div class="pill"><span class="n" id="visn">0</span><span class="l" id="visl"></span></div></div>
 </section>
 
 <footer id="ft">نظرية استدارة الزمان 10 ماي 2010</footer>
-<div class="visits" id="vis" hidden><div class="pill"><span class="n" id="visn">0</span><span class="l" id="visl"></span></div></div>
 </main>
 
 <script>
@@ -397,6 +408,29 @@ fa:{nv1:"خلاصه",nv2:"مبدل زمان",nv3:"نظریه",nv4:"پیامده�
       box.hidden=false;
     })
     .catch(function(){box.hidden=true;});
+})();
+</script>
+<script>
+(function(){
+  var PAGES=['home','short','calc','long','effects','links','author'],
+      H={ar:"الرئيسية",en:"Home",fr:"Accueil",es:"Inicio",de:"Start",zh:"首页",hi:"मुखपृष्ठ",ru:"Главная",ja:"ホーム",it:"Home",sv:"Hem",tr:"Ana sayfa",pt:"Início",fa:"خانه",ur:"ہوم"},
+      links=document.querySelectorAll('.nav a');
+  function setHome(){var e=document.getElementById('nvh');if(e)e.textContent=H[document.documentElement.lang]||H.ar;}
+  function route(first){
+    var h=decodeURIComponent((location.hash||'').slice(1));
+    if(PAGES.indexOf(h)<0)h='home';
+    PAGES.forEach(function(p){document.getElementById(p).classList.toggle('active',p===h);});
+    links.forEach(function(a){
+      var on=a.getAttribute('href')==='#'+h;
+      a.classList.toggle('on',on);
+      if(on){a.setAttribute('aria-current','page');if(!first&&a.scrollIntoView)a.scrollIntoView({inline:'center',block:'nearest'});}
+      else a.removeAttribute('aria-current');
+    });
+    if(!first)window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',function(){route(false);});
+  new MutationObserver(setHome).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  setHome();route(true);
 })();
 </script>
 </body>
