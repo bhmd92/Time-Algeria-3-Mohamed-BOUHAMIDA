@@ -133,6 +133,16 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .page>section:first-child{border-top:0}
 section.page{padding-top:2.6rem}
 .nav a.on{border-color:var(--gold);color:var(--gold);font-weight:600}
+.pager{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1rem;padding:1.4rem 0 .4rem;border-top:1px solid var(--line)}
+.pager .pn{flex:1;text-align:center;color:var(--muted);font-size:.98rem;line-height:1.6;font-variant-numeric:tabular-nums}
+.pager a{flex:none;display:inline-flex;align-items:center;justify-content:center;width:2.9rem;height:2.9rem;border:1px solid var(--gold-soft);border-radius:50%;background:var(--surface);color:var(--gold);text-decoration:none;transition:background .2s,color .2s}
+.pager a:hover,.pager a:focus-visible{background:var(--gold);color:var(--bg);outline:none}
+.pager a:focus-visible{box-shadow:0 0 0 3px var(--glow),0 0 0 2px var(--gold)}
+.pager a[aria-disabled="true"]{opacity:.3;pointer-events:none}
+.pager svg{width:1.3rem;height:1.3rem;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pager .pv svg{transform:scaleX(-1)}
+[dir="rtl"] .pager .pv svg{transform:none}
+[dir="rtl"] .pager .nx svg{transform:scaleX(-1)}
 </style>
 </head>
 <body>
@@ -255,6 +265,12 @@ section.page{padding-top:2.6rem}
   </div>
 <div class="visits" id="vis" hidden><div class="pill"><span class="n" id="visn">0</span><span class="l" id="visl"></span></div></div>
 </section>
+
+<div class="pager" id="pager">
+  <a class="pv" id="pgprev" href="#home" aria-label="السابق" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+  <span class="pn" id="pgnum" aria-live="polite">الصفحة 1 من 7</span>
+  <a class="nx" id="pgnext" href="#short" aria-label="التالي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+</div>
 
 <footer id="ft">نظرية استدارة الزمان 10 ماي 2010</footer>
 </main>
@@ -414,7 +430,20 @@ fa:{nv1:"خلاصه",nv2:"مبدل زمان",nv3:"نظریه",nv4:"پیامده�
 (function(){
   var PAGES=['home','short','calc','long','effects','links','author'],
       H={ar:"الرئيسية",en:"Home",fr:"Accueil",es:"Inicio",de:"Start",zh:"首页",hi:"मुखपृष्ठ",ru:"Главная",ja:"ホーム",it:"Home",sv:"Hem",tr:"Ana sayfa",pt:"Início",fa:"خانه",ur:"ہوم"},
-      links=document.querySelectorAll('.nav a');
+      PG={ar:["الصفحة {n} من {t}","السابق","التالي"],en:["Page {n} of {t}","Previous","Next"],fr:["Page {n} sur {t}","Précédent","Suivant"],es:["Página {n} de {t}","Anterior","Siguiente"],de:["Seite {n} von {t}","Zurück","Weiter"],zh:["第 {n} 页，共 {t} 页","上一页","下一页"],hi:["पृष्ठ {n} / {t}","पिछला","अगला"],ru:["Страница {n} из {t}","Назад","Далее"],ja:["{n} / {t} ページ","前へ","次へ"],it:["Pagina {n} di {t}","Precedente","Successivo"],sv:["Sida {n} av {t}","Föregående","Nästa"],tr:["Sayfa {n} / {t}","Önceki","Sonraki"],pt:["Página {n} de {t}","Anterior","Seguinte"],fa:["صفحه {n} از {t}","قبلی","بعدی"],ur:["صفحہ {n} از {t}","پچھلا","اگلا"]},
+      cur=0,
+      pvEl=document.getElementById('pgprev'),nxEl=document.getElementById('pgnext'),pnEl=document.getElementById('pgnum');
+  function setPager(){
+    var d=PG[document.documentElement.lang]||PG.ar,t=PAGES.length;
+    pnEl.textContent=d[0].replace('{n}',cur+1).replace('{t}',t);
+    pvEl.setAttribute('aria-label',d[1]);nxEl.setAttribute('aria-label',d[2]);
+    function set(a,i){
+      if(i<0||i>=t){a.setAttribute('aria-disabled','true');a.setAttribute('tabindex','-1');a.setAttribute('href','#'+PAGES[cur]);}
+      else{a.removeAttribute('aria-disabled');a.removeAttribute('tabindex');a.setAttribute('href','#'+PAGES[i]);}
+    }
+    set(pvEl,cur-1);set(nxEl,cur+1);
+  }
+  var links=document.querySelectorAll('.nav a');
   function setHome(){var e=document.getElementById('nvh');if(e)e.textContent=H[document.documentElement.lang]||H.ar;}
   function route(first){
     var h=decodeURIComponent((location.hash||'').slice(1));
@@ -426,10 +455,12 @@ fa:{nv1:"خلاصه",nv2:"مبدل زمان",nv3:"نظریه",nv4:"پیامده�
       if(on){a.setAttribute('aria-current','page');if(!first&&a.scrollIntoView)a.scrollIntoView({inline:'center',block:'nearest'});}
       else a.removeAttribute('aria-current');
     });
+    cur=PAGES.indexOf(h);setPager();
     if(!first)window.scrollTo(0,0);
   }
   window.addEventListener('hashchange',function(){route(false);});
   new MutationObserver(setHome).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  new MutationObserver(setPager).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   setHome();route(true);
 })();
 </script>
