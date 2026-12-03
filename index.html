@@ -118,7 +118,7 @@
                 <div class="glass-panel px-6 py-3 rounded-2xl border border-cyanNeon/40 shadow-[0_0_20px_rgba(0,243,255,0.2)] text-center">
                     <div class="flex items-center justify-center gap-2.5 text-cyanNeon font-orbitron text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-wider neon-cyan-text" dir="ltr">
                         <i class="fa-solid fa-hourglass-half text-gold-400 text-lg sm:text-xl md:text-2xl animate-pulse"></i>
-                        <span id="live-precise-years">6025000.00</span>
+                        <span id="live-precise-years">6 025 000.00</span>
                     </div>
                     <div id="live-precise-label" class="text-xs sm:text-sm md:text-base text-gold-300 font-bold mt-1">
                         سنة في الماضي
@@ -1087,7 +1087,10 @@
                 const elapsedMs = now.getTime() - refTimestamp;
                 const elapsedDaysExact = elapsedMs / (1000 * 60 * 60 * 24);
                 const valInYears = 6025000 + (elapsedDaysExact * 1000);
-                return valInYears.toFixed(2);
+
+                const parts = valInYears.toFixed(2).split('.');
+                parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+                return parts.join('.');
             }
 
             // Update UI based on selected language
